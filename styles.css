@@ -1,0 +1,172 @@
+:root {
+  --blue: #2564cf;
+  --accent: var(--blue);
+  --pressed: #1e53ad;
+  --soft: #eff6fc;
+  --page: #faf9f8;
+  --white: #fff;
+  --card: var(--white);
+  --line: #edebe9;
+  --ink: #323130;
+  --muted: #605e5c;
+  --danger: #d13438;
+  --hover: #f5f5f5;
+  --sky: #e7effd;
+  --pale: #c2d9fa;
+  --mid: #85b0f3;
+  --shade: 0 .3px .9px rgba(0,0,0,.08), 0 1.6px 3.6px rgba(0,0,0,.06);
+  --ring: 2px solid var(--accent);
+  --radius: 6px;
+  --small: 4px;
+  --font: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --body: 1rem;
+  --label: .875rem;
+  --caption: .8125rem;
+  --title: 1.875rem;
+  --heading: 1.25rem;
+  --bold: 600;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --large: clamp(32px, 7vw, 72px);
+  --gutter: clamp(24px, 6vw, 72px);
+  --hit: 44px;
+  --row: 52px;
+  --motion: 170ms cubic-bezier(.2,0,0,1);
+}
+* { box-sizing: border-box }
+[hidden], #notice:empty { display: none !important }
+html { scroll-padding-top: calc(var(--row) + var(--s6)) }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: var(--body)/1.5 var(--font);
+  overflow-wrap: anywhere;
+}
+main { width: min(680px, 100% - 2 * var(--s4)); margin: var(--gutter) auto }
+svg { display: block; flex: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; fill: none }
+h1, h2, p, ul { margin: 0 }
+h1 { display: flex; align-items: center; gap: var(--s3); font-size: var(--title); font-weight: var(--bold); color: var(--accent) }
+time { display: block; color: var(--muted); font-size: var(--label); margin-top: var(--s1) }
+button, input { font: inherit; color: inherit; background: transparent; border: 0; padding: 0 }
+button {
+  min-height: var(--hit);
+  min-width: var(--hit);
+  font-size: var(--label);
+  border-radius: var(--small);
+  cursor: pointer;
+  transition: background var(--motion), color var(--motion);
+}
+button:focus-visible, li label:has(:focus-visible) { outline: var(--ring); outline-offset: 1px }
+button:active { color: var(--pressed); background: var(--soft) }
+form, li {
+  display: flex;
+  background: var(--card);
+  min-height: var(--row);
+  border-radius: var(--radius);
+  box-shadow: var(--shade);
+}
+form {
+  position: sticky;
+  top: var(--s2);
+  z-index: 2;
+  margin: var(--s6) 0 var(--s3);
+  align-items: center;
+  padding-right: var(--s1);
+  border: 1px solid var(--line);
+  transition: border-color var(--motion);
+}
+form:focus-within { border-color: var(--accent); outline: 1px solid var(--accent) }
+form:has([aria-invalid]) { border-color: var(--danger); outline-color: var(--danger) }
+form label { display: grid; place-items: center; width: var(--row); height: var(--row); cursor: text; color: var(--accent); flex: none }
+form path, form circle, li path { transition: opacity var(--motion) }
+form circle, form:focus-within path { opacity: 0 }
+form:focus-within circle { opacity: 1 }
+#task { flex: 1; width: 0; min-width: 0; height: var(--row); outline: none }
+#task::placeholder { color: var(--accent); opacity: 1 }
+form button { background: var(--accent); color: var(--white); font-weight: var(--bold); padding: 0 var(--s4) }
+form:not(:focus-within):has(:placeholder-shown) button { display: none }
+form button:focus-visible { outline: 2px solid var(--white); outline-offset: -4px }
+#error, #notice { color: var(--danger); font-size: var(--label); margin-bottom: var(--s2) }
+#counts { font-size: var(--caption); color: var(--muted); margin: var(--s4) 0 var(--s3) }
+ul { padding: 0; list-style: none; display: grid; gap: var(--s2) }
+li { align-items: flex-start; transition: background var(--motion); position: relative }
+li label {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  min-height: var(--row);
+  padding: var(--s3) var(--s4);
+  gap: var(--s4);
+  cursor: pointer;
+  border-radius: inherit;
+  min-width: 0;
+}
+li input { position: absolute; opacity: 0; width: var(--row); height: var(--row); top: 0; left: 0; margin: 0; cursor: pointer }
+li svg { pointer-events: none }
+li label svg { color: var(--accent); margin-top: var(--s1) }
+li circle { fill: transparent; transition: fill var(--motion) }
+li label path { opacity: 0 }
+
+.text { padding-block: calc(var(--s1) / 2); word-break: break-word; min-width: 0 }
+:checked + svg circle { fill: var(--accent) }
+:checked + svg path { opacity: 1; stroke: var(--white) }
+:checked ~ .text { color: var(--muted); text-decoration: line-through }
+li button { display: grid; place-items: center; width: var(--row); height: var(--row); color: var(--muted) }
+.ghost { position: fixed; pointer-events: none; z-index: 1 }
+#actions { display: flex; flex-wrap: wrap; align-items: center; margin: var(--s4) 0 var(--s1); gap: var(--s2) }
+#toggle { display: flex; align-items: center; gap: var(--s2); font-weight: var(--bold) }
+#toggle svg { transition: transform var(--motion) }
+#toggle[aria-expanded=false] svg { transform: rotate(-90deg) }
+#clear { color: var(--accent); margin-left: auto }
+#empty { text-align: center; padding: var(--large) 0; color: var(--muted); font-size: var(--label) }
+h2 { color: var(--ink); font-size: var(--heading); font-weight: var(--bold); margin: var(--s4) 0 var(--s1) }
+.illustration { margin: auto; color: var(--accent) }
+.ground, .lines { color: var(--pale); fill: var(--pale) }
+.lines { stroke-width: 5 }
+.sky { fill: var(--sky); stroke: none }
+.back, .clip { fill: var(--mid); stroke: var(--mid) }
+.paper { fill: var(--card); stroke: var(--pale) }
+.badge { fill: var(--accent) }
+.tick { stroke: var(--white); stroke-width: 4 }
+@media (hover: hover) and (pointer: fine) {
+  li:hover { background: var(--hover) }
+  li label:hover input:not(:checked) + svg path { opacity: .55 }
+  li button { opacity: 0; transition: opacity var(--motion), color var(--motion) }
+  li:hover button, li:focus-within button { opacity: 1 }
+  li button:hover, #clear:hover { color: var(--danger) }
+  form button:hover { background: var(--pressed) }
+  #toggle:hover, nav button:hover { color: var(--pressed); background: var(--soft) }
+}
+@media (max-width: 460px) {
+  #clear span { display: none }
+  form button { padding-inline: var(--s2) }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion: 0s }
+}
+@media (forced-colors: active) {
+  form, li, button { border: 1px solid ButtonText }
+  button[aria-pressed=true] { text-decoration: underline }
+  li input { opacity: 1; width: var(--s5); height: var(--s5); top: var(--s4); left: var(--s4) }
+  li label svg { visibility: hidden }
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  padding: var(--s1);
+  border-radius: var(--s2);
+  background: var(--line);
+}
+nav button { flex: 1 1 auto; padding-inline: var(--s1); color: var(--muted) }
+nav button[aria-pressed=true] {
+  background: var(--card);
+  color: var(--accent);
+  font-weight: var(--bold);
+  box-shadow: var(--shade);
+  border-radius: var(--radius);
+}

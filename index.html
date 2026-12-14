@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мой день — список задач</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>
+      <svg aria-hidden="true" viewBox="0 0 28 28" width="30" height="30">
+        <circle cx="14" cy="14" r="6"/>
+        <path d="M14 1v3m0 20v3M1 14h3m20 0h3M5 5l2 2m14 14 2 2M5 23l2-2M21 7l2-2"/>
+      </svg>
+      Мой день
+    </h1>
+    <time></time>
+  </header>
+  <form aria-label="Новая задача">
+    <label for="task">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M2 10h16M10 2v16"/>
+        <circle cx="10" cy="10" r="9"/>
+      </svg>
+    </label>
+    <input id="task" aria-label="Добавить задачу" aria-describedby="error" placeholder="Добавить задачу" autocomplete="off" enterkeyhint="done">
+    <button type="submit">Добавить</button>
+  </form>
+  <p id="error" role="alert" hidden>Введите текст задачи</p>
+  <p id="notice" role="status"></p>
+  <nav aria-label="Фильтр задач">
+    <button value="all">Все</button>
+    <button value="active">Активные</button>
+    <button value="done">Завершённые</button>
+  </nav>
+  <p id="counts" aria-live="polite" aria-atomic="true"></p>
+  <ul id="active" aria-label="Активные задачи"></ul>
+  <div id="empty" hidden>
+    <svg class="illustration" aria-hidden="true" viewBox="0 0 176 130" width="176" height="130">
+      <ellipse class="ground" cx="88" cy="119" rx="54" ry="5"/>
+      <path class="sky" d="M28 85C7 44 65 8 102 14s69 44 44 81c-20 30-100 25-118-10Z"/>
+      <g transform="rotate(-10 87 65)">
+        <rect class="back" x="52" y="23" width="73" height="89" rx="9"/>
+        <rect class="paper" x="57" y="19" width="72" height="88" rx="8"/>
+        <rect class="clip" x="77" y="13" width="32" height="13" rx="5"/>
+        <path class="lines" d="M86 44h29M86 63h24M86 82h16"/>
+        <path d="m67 43 3 3 6-7m-9 23 3 3 6-7"/>
+        <circle cx="72" cy="82" r="4"/>
+      </g>
+      <circle class="badge" cx="123" cy="94" r="21"/>
+      <path class="tick" d="m113 94 7 7 13-15"/>
+      <path d="M28 37h9m-4.5-4.5v9M143 49h11m-5.5-5.5v11M33 97h6m-3-3v6"/>
+    </svg>
+    <h2></h2>
+    <p id="hint"></p>
+  </div>
+  <div id="actions" hidden>
+    <button id="toggle" aria-controls="done">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg>
+      Завершённые <span id="total"></span>
+    </button>
+    <button id="clear" aria-label="Очистить завершённые">Очистить<span> завершённые</span></button>
+  </div>
+  <div id="group"><ul id="done" aria-label="Завершённые задачи"></ul></div>
+</main>
+<template id="row">
+  <li>
+    <label>
+      <input type="checkbox">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
+        <circle cx="10" cy="10" r="9"/>
+        <path d="m5.5 10 3 3 6-6"/>
+      </svg>
+      <span class="text" dir="auto"></span>
+    </label>
+    <button title="Удалить задачу">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+        <path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>
+      </svg>
+    </button>
+  </li>
+</template>
+</body>
+</html>
